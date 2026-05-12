@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GoldVine Publishers | Premier Educational Books Uganda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #DAA520;
+            --gold-light: #FFF8E7;
+            --charcoal: #0f0f1a;
+            --charcoal-light: #1a1a2e;
+            --success: #00b894;
+            --danger: #d63031;
+            --text-dark: #2d3436;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 45px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Modern Navigation */
+        .main-nav {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 0.75rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(255,215,0,0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+        }
+
+        .btn-gold-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section with Original Beautiful Background */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 15, 26, 0.88) 0%, rgba(26, 26, 46, 0.88) 100%);
+            color: var(--white);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format') center/cover;
+            background-attachment: fixed;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(255,215,0,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--charcoal-light) 0%, var(--charcoal) 100%);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--white);
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Book Slider Section */
+        .slider-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/diagmonds-light.png');
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Slider Container */
+        .slider-container {
+            position: relative;
+            overflow-x: hidden;
+            padding: 1rem 0;
+        }
+
+        .books-slider-wrapper {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+        }
+
+        .books-slider-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .books-slider-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .books-slider-wrapper::-webkit-scrollbar-track {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .books-slider-wrapper::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        .books-slider {
+            display: flex;
+            gap: 1.8rem;
+            width: max-content;
+            padding: 1rem 0.5rem;
+        }
+
+        .slider-book-card {
+            flex: 0 0 260px;
+            background: var(--white);
+            border-radius: 1.2rem;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .slider-book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slider-book-thumb {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--gold-light) 0%, #ffe6b3 100%);
+        }
+
+        .slider-book-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .slider-book-card:hover .slider-book-thumb img {
+            transform: scale(1.05);
+        }
+
+        .slider-book-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .slider-book-card h4 {
+            padding: 1rem 1rem 0.25rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .slider-book-price {
+            padding: 0 1rem;
+            color: var(--gold-dark);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .slider-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .slider-btn-left {
+            left: 0px;
+        }
+
+        .slider-btn-right {
+            right: 0px;
+        }
+
+        /* Offerings Grid */
+        .offerings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-light);
+        }
+
+        /* Ugandan Content Section */
+        .ugandan-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--charcoal-light) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            position: relative;
+        }
+
+        .ugandan-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .ugandan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ugandan-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section .btn-gold-outline {
+            border-color: var(--charcoal);
+            color: var(--charcoal);
+            background: transparent;
+        }
+
+        .cta-section .btn-gold-outline:hover {
+            background: var(--charcoal);
+            color: var(--gold);
+        }
+
+        .cta-section .btn-whatsapp {
+            background: var(--charcoal);
+            color: var(--gold);
+        }
+
+        .cta-section .btn-whatsapp:hover {
+            background: #128C7E;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.875rem;
+        }
+
+        .admin-link-bottom {
+            text-align: right;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .admin-link-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255,215,0,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e0e0e0;
+            border-top: 3px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .slider-btn { display: none; }
+            .container { padding: 0 1rem; }
+            .section-title h2 { font-size: 1.6rem; }
+            .cta-section h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="images/logo.png.jpg" alt="GoldVine Logo" onerror="this.src='https://placehold.co/200x60?text=GOLDVINE'">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="dashboard.html">Resources</a></li>
+                <li><a href="support.html">Find Help</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Original Beautiful Background -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>GoldVine Publishers <span class="gold-text">Uganda</span></h1>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">Quality learning materials for P1 - P7 and the New Competence Based Curriculum for Secondary (S1 - S3). Empowering Uganda's next generation of scholars.</p>
+                <div class="hero-actions">
+                    <a href="dashboard.html" class="btn-gold">Explore Books <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://wa.me/256700660194" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Contact Us on WhatsApp</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div style="background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format') center/cover; height: 350px; border-radius: 1.5rem; box-shadow: var(--shadow-lg);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section with Dynamic Book Count -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><h2 id="bookCount">50+</h2><p>Book Titles</p></div>
+                <div class="stat-item"><h2>P1 - S3</h2><p>Full Curriculum Coverage</p></div>
+                <div class="stat-item"><h2>100%</h2><p>CBC Compliant</p></div>
+                <div class="stat-item"><h2>15+</h2><p>Years of Excellence</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Slider Section with Silent Auto-scroll -->
+    <div class="slider-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Educational Books</h2>
+                <div class="underline"></div>
+                <p style="margin-top: 0.5rem; color: var(--text-light);">Discover our most popular books loved by Ugandan students and teachers</p>
+            </div>
+            <div class="slider-container">
+                <button class="slider-btn slider-btn-left" onclick="manualScroll(-350)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="books-slider-wrapper" id="sliderWrapper">
+                    <div class="books-slider" id="booksSlider">
+                        <div class="loading"><div class="loading-spinner"></div><p>Loading books...</p></div>
+                    </div>
+                </div>
+                <button class="slider-btn slider-btn-right" onclick="manualScroll(350)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offerings Section -->
+    <div class="container">
+        <div class="offerings-grid">
+            <div class="card">
+                <i class="fas fa-book-open" style="font-size: 2.5rem; color: var(--gold);"></i>
+                <h3 class="mt-2">Primary P1 - P7</h3>
+                <p>Mathematics, English, Science, Social Studies, CRE, and Reader's books fully aligned with the Ugandan curriculum.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-user" style="font-size: 2.5rem; color: var(--gold);"></i>
+                <h3 class="mt-2">Secondary S1 - S3</h3>
+                <p>New Competence Based Curriculum (CBC) books for ICT, Kiswahili, Geography, Physics, Chemistry, Biology, and more.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-handshake" style="font-size: 2.5rem; color: var(--gold);"></i>
+                <h3 class="mt-2">Bulk & Resell Partners</h3>
+                <p>Special discounts for schools, bookshops, and resellers across Kampala, Jinja, Gulu, Mbarara, and all Uganda.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ugandan Content Section -->
+    <div class="ugandan-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--gold);">Why Ugandan Educators Trust GoldVine</h2>
+                <div class="underline" style="background: var(--white);"></div>
+            </div>
+            <div class="ugandan-grid">
+                <div class="ugandan-card">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Locally Developed</h3>
+                    <p>Written by experienced Ugandan educators who understand the local learning environment.</p>
+                </div>
+                <div class="ugandan-card">
+                    <i class="fas fa-child" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Child-Centered Approach</h3>
+                    <p>Designed to engage young learners with colorful illustrations and practical exercises.</p>
+                </div>
+                <div class="ugandan-card">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Exam-Focused</h3>
+                    <p>Includes revision questions, past papers, and assessment tools for PLE and UCE preparation.</p>
+                </div>
+                <div class="ugandan-card">
+                    <i class="fas fa-truck" style="font-size: 2rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                    <h3>Delivery Nationwide</h3>
+                    <p>Fast and reliable delivery to all districts including Kampala, Wakiso, Jinja, Mbale, Mbarara, Gulu, and Fort Portal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="testimonials-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2>What Our <span class="gold-text">Customers Say</span></h2>
+                <p style="opacity: 0.8;">Trusted by thousands of students and educators across Uganda</p>
+            </div>
+            <div class="offerings-grid">
+                <div class="testimonial-card card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"GoldVine books have transformed how I teach Mathematics. The CBC curriculum materials are excellent and easy to follow!"</p>
+                    <h4 style="margin-top: 1rem;">- Grace Aciro, Teacher - Gulu</h4>
+                </div>
+                <div class="testimonial-card card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The P7 revision books helped my daughter score Division 1 in her PLE exams. Best investment ever!"</p>
+                    <h4 style="margin-top: 1rem;">- John Mukasa, Parent - Kampala</h4>
+                </div>
+                <div class="testimonial-card card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"As a school headteacher, I recommend GoldVine books to all our students. Quality content at affordable prices."</p>
+                    <h4 style="margin-top: 1rem;">- Dr. Luta James, Headteacher - Jinja</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Learning?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Join thousands of Ugandan students using GoldVine books</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="dashboard.html" class="btn-gold-outline" style="font-size: 1.1rem; padding: 1rem 2rem;">Browse Books <i class="fas fa-arrow-right"></i></a>
+                <a href="https://wa.me/256700660194" class="btn-whatsapp" style="font-size: 1.1rem; padding: 1rem 2rem; background: #25D366; color: white;"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: var(--gold);">GoldVine Publishers</h3>
+                    <p>Developing future leaders through quality educational materials since 2010.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-map-marker-alt"></i> P.O. Box 178356, Kampala, Uganda</p>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> pvtgoldvine@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +256 700 660 194</p>
+                    <p><i class="fas fa-phone-alt"></i> +256 414 123 456</p>
+                    <p><a href="https://wa.me/256700660194" style="color: #25D366; text-decoration: none;"><i class="fab fa-whatsapp"></i> WhatsApp: 0700 660 194</a></p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="dashboard.html" style="color: var(--white); text-decoration: none;">Bookstore</a></p>
+                    <p><a href="about.html" style="color: var(--white); text-decoration: none;">About Us</a></p>
+                    <p><a href="support.html" style="color: var(--white); text-decoration: none;">Customer Support</a></p>
+                    <p><a href="admin-dashboard.html" style="color: var(--gold); text-decoration: none;">Admin Portal</a></p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GoldVine Publishers Uganda. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Google Sheets API Configuration
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxPTAcwpLTXka_cFnQ7Mni2tBAsm6XQEzi48uZDHJlemr_iMyH2FZLljBN9dtuGhLMj/exec';
+        
+        let books = [];
+        let autoScrollInterval = null;
+        let isAutoScrolling = true;
+
+        // Fetch books from Google Sheets
+        async function fetchBooks() {
+            const slider = document.getElementById('booksSlider');
+            const bookCountSpan = document.getElementById('bookCount');
+            
+            try {
+                const response = await fetch(`${API_URL}?action=getBooks`);
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    books = result.data.filter(book => book.title && book.title.trim() !== '');
+                    
+                    // Update book count dynamically
+                    if (bookCountSpan) {
+                        bookCountSpan.innerText = books.length + '+';
+                    }
+                    
+                    renderSlider(books);
+                    startAutoScroll();
+                } else {
+                    throw new Error('Failed to load books');
+                }
+            } catch (error) {
+                console.error('API Error:', error);
+                // Fallback to default books if API fails
+                const defaultBooks = [
+                    { id: 1, title: "P4 Science Pupil's Book", class: "P4", subject: "Science", price: 28000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p4-science.avif" },
+                    { id: 2, title: "P5 Mathematics Pupil's Book", class: "P5", subject: "Mathematics", price: 30000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p5-maths.avif" },
+                    { id: 3, title: "P6 English Pupil's Book", class: "P6", subject: "English", price: 32000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p6-english.avif" },
+                    { id: 4, title: "P4 English Pupil's Book", class: "P4", subject: "English", price: 28000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p4-english.avif" },
+                    { id: 5, title: "P3 Mathematics Pupil's Book", class: "P3", subject: "Mathematics", price: 25000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p3-maths.avif" },
+                    { id: 6, title: "P2 English Pupil's Book", class: "P2", subject: "English", price: 22000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p2-english.avif" },
+                    { id: 7, title: "P4 Social Studies Pupil's Book", class: "P4", subject: "Social Studies", price: 28000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p4-sst.avif" },
+                    { id: 8, title: "P5 Science Pupil's Book", class: "P5", subject: "Science", price: 30000, imageUrl: "https://user10939.na.imgto.link/public/20260512/p5-science.avif" },
+                ];
+                renderSlider(defaultBooks);
+                startAutoScroll();
+                if (bookCountSpan) bookCountSpan.innerText = defaultBooks.length + '+';
+            }
+        }
+
+        // Render books in slider
+        function renderSlider(booksArray) {
+            const slider = document.getElementById('booksSlider');
+            if (!slider) return;
+            
+            if (!booksArray || booksArray.length === 0) {
+                slider.innerHTML = '<div style="text-align: center; width: 100%; padding: 2rem;">No books available at the moment.</div>';
+                return;
+            }
+            
+            // Take first 20 books for slider
+            const displayBooks = booksArray.slice(0, 20);
+            
+            // Duplicate books for seamless infinite scroll effect
+            const allBooks = [...displayBooks, ...displayBooks];
+            
+            slider.innerHTML = allBooks.map(book => {
+                const imageUrl = book.imageUrl && book.imageUrl.startsWith('http') ? book.imageUrl : '';
+                const price = book.price || 0;
+                const title = book.title || 'Untitled';
+                const className = book.class || 'N/A';
+                
+                return `
+                    <div class="slider-book-card">
+                        <div class="slider-book-thumb">
+                            ${imageUrl ? `<img src="${imageUrl}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.innerHTML='<i style=\\'font-size:3rem; color:var(--gold);\\' class=\\'fas fa-book\\'></i>'">` : '<i style="font-size:3rem; color:var(--gold); position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);" class="fas fa-book"></i>'}
+                            <div class="slider-book-badge">${escapeHtml(className)}</div>
+                        </div>
+                        <h4>${escapeHtml(title)}</h4>
+                        <div class="slider-book-price">${price.toLocaleString()} UGX</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Auto-scroll function - moves silently from left to right
+        function startAutoScroll() {
+            if (autoScrollInterval) clearInterval(autoScrollInterval);
+            
+            const wrapper = document.getElementById('sliderWrapper');
+            if (!wrapper) return;
+            
+            autoScrollInterval = setInterval(() => {
+                if (!isAutoScrolling) return;
+                
+                const scrollAmount = 300;
+                
+                // Check if we reached the end (considering the duplicated content)
+                if (wrapper.scrollLeft + wrapper.clientWidth >= wrapper.scrollWidth - 50) {
+                    // Jump back to start smoothly
+                    wrapper.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                }
+            }, 4000);
+        }
+
+        // Manual scroll (temporarily pauses auto-scroll)
+        function manualScroll(distance) {
+            const wrapper = document.getElementById('sliderWrapper');
+            if (wrapper) {
+                // Pause auto-scroll for 8 seconds after manual interaction
+                isAutoScrolling = false;
+                wrapper.scrollBy({ left: distance, behavior: 'smooth' });
+                setTimeout(() => {
+                    isAutoScrolling = true;
+                }, 8000);
+            }
+        }
+
+        // Pause auto-scroll on hover, resume on leave
+        function setupHoverPause() {
+            const wrapper = document.getElementById('sliderWrapper');
+            if (wrapper) {
+                wrapper.addEventListener('mouseenter', () => {
+                    isAutoScrolling = false;
+                });
+                wrapper.addEventListener('mouseleave', () => {
+                    isAutoScrolling = true;
+                });
+            }
+        }
+
+        // Helper functions
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchBooks();
+            setupHoverPause();
+        });
+        
+        // Make manualScroll available globally
+        window.manualScroll = manualScroll;
+    </script>
+</body>
+</html>

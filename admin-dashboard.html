@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Admin Dashboard | GoldVine Publishers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #DAA520;
+            --gold-light: #FFF8E7;
+            --charcoal: #1a1a2e;
+            --charcoal-light: #16213e;
+            --success: #00b894;
+            --danger: #d63031;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Login Overlay (Beautiful Password Form) */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .login-card {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.5s ease;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card .icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .login-card h2 {
+            font-size: 1.6rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 1rem;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.2);
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            border: none;
+            border-radius: 1rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: -0.8rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Admin Layout - Mobile First Improved */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .admin-sidebar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            color: var(--white);
+            position: relative;
+            height: auto;
+            overflow-y: auto;
+            border-right: none;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .sidebar-header {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.65rem;
+            opacity: 0.6;
+            margin-top: 0.25rem;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .admin-menu li {
+            padding: 0.6rem 1rem;
+            margin-bottom: 0;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .admin-menu li:hover,
+        .admin-menu li.active {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .back-link {
+            padding: 0.75rem;
+            margin-top: 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .back-link a {
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Admin Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 0;
+            padding: 1rem;
+            background: var(--bg-light);
+        }
+
+        .admin-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gold);
+            gap: 0.8rem;
+        }
+
+        .admin-header h1 {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .admin-badge {
+            background: var(--gold);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: var(--charcoal);
+        }
+
+        .btn-google-sheet {
+            background: #0F9D58;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-google-sheet:hover {
+            background: #0B7E46;
+            transform: translateY(-2px);
+        }
+
+        /* Admin Tabs */
+        .admin-tab {
+            display: none;
+        }
+
+        .admin-tab.active {
+            display: block;
+        }
+
+        /* Stats Cards - Responsive */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid.mini {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .stat-card h2 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Admin Cards */
+        .admin-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-card h3 {
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+            border-left: 4px solid var(--gold);
+            padding-left: 0.75rem;
+            font-size: 1.15rem;
+        }
+
+        /* Forms - Responsive */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+        }
+
+        /* Image Upload Area */
+        .image-upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #f9f9f9;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .image-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: var(--text-dark);
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* Products List - Responsive Tables */
+        .products-list,
+        .transactions-list,
+        .orders-list {
+            max-height: 400px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .product-item {
+            background: #f9f9f9;
+            padding: 0.8rem;
+            margin-bottom: 0.6rem;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            border-left: 3px solid var(--gold);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .product-thumb {
+            width: 45px;
+            height: 45px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 0.5rem;
+            transition: var(--transition);
+            align-self: flex-end;
+        }
+
+        .delete-btn:hover {
+            background: rgba(214,48,49,0.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Transaction/Order Items */
+        .transactions-list > div,
+        .orders-list > div {
+            background: #f9f9f9;
+            padding: 0.8rem;
+            margin-bottom: 0.6rem;
+            border-radius: 0.75rem;
+            border-left: 3px solid var(--gold);
+            font-size: 0.8rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            left: 1rem;
+            padding: 0.8rem;
+            border-radius: 50px;
+            color: white;
+            z-index: 5000;
+            animation: slideIn 0.3s ease;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.info {
+            background: #f39c12;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Tablet and Desktop Improvements */
+        @media (min-width: 640px) {
+            .admin-wrapper {
+                flex-direction: row;
+            }
+            
+            .admin-sidebar {
+                width: 260px;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                border-right: 3px solid var(--gold);
+                border-bottom: none;
+            }
+            
+            .admin-menu {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .admin-menu li {
+                padding: 0.7rem 1rem;
+                border-radius: 0.75rem;
+                font-size: 0.9rem;
+                background: transparent;
+            }
+            
+            .back-link {
+                text-align: left;
+                padding: 1rem;
+            }
+            
+            .admin-main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+            
+            .admin-header {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+            
+            .admin-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .stats-grid.mini {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .product-item {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .product-info {
+                flex-wrap: nowrap;
+            }
+            
+            .delete-btn {
+                align-self: center;
+            }
+            
+            .toast {
+                left: auto;
+                right: 2rem;
+                bottom: 2rem;
+                padding: 1rem 1.5rem;
+            }
+            
+            .btn-gold {
+                width: auto;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .admin-main {
+                padding: 2rem;
+            }
+            
+            .stat-card h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Ensure touch targets are large enough on mobile */
+        @media (max-width: 480px) {
+            .admin-menu li {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+            }
+            
+            .btn-gold, .btn-secondary {
+                padding: 0.7rem 1rem;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.7rem;
+            }
+            
+            .stat-card {
+                padding: 0.8rem;
+            }
+            
+            .admin-card {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Overlay (Beautiful Password Form) -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <div class="icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h2>Admin Access</h2>
+            <p>Enter your secure password to continue</p>
+            <input type="password" id="adminPasswordInput" placeholder="Enter password" autofocus>
+            <div id="loginError" class="error-msg">
+                <i class="fas fa-exclamation-triangle"></i> Incorrect password. Access denied.
+            </div>
+            <button onclick="verifyPassword()">
+                <i class="fas fa-unlock-alt"></i> Verify Access
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard (Hidden until login) -->
+    <div id="adminDashboard" style="display: none;">
+        <div class="admin-wrapper">
+            <aside class="admin-sidebar">
+                <div class="sidebar-header">
+                    <h2>GOLDVINE</h2>
+                    <p>Admin Control Panel</p>
+                </div>
+                <ul class="admin-menu">
+                    <li class="active" data-tab="dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </li>
+                    <li data-tab="add-book">
+                        <i class="fas fa-plus-circle"></i> Add New Book
+                    </li>
+                    <li data-tab="manage-books">
+                        <i class="fas fa-book"></i> Manage Books
+                    </li>
+                    <li data-tab="transactions">
+                        <i class="fas fa-money-bill-wave"></i> Track Money
+                    </li>
+                    <li data-tab="orders">
+                        <i class="fas fa-users"></i> Customer Orders
+                    </li>
+                    <li data-tab="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </li>
+                </ul>
+                <div class="back-link">
+                    <a href="#" onclick="return backToHome()">
+                        <i class="fas fa-arrow-left"></i> Back to Main Site
+                    </a>
+                </div>
+            </aside>
+
+            <main class="admin-main">
+                <div class="admin-header">
+                    <h1>Admin <span style="color: var(--gold);">Dashboard</span></h1>
+                    <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; justify-content: center;">
+                        <a href="https://docs.google.com/spreadsheets/d/1F5tIbROBmklTQGAHPK9k1z7NcFCihqQpXoiuFciGm3M/edit" target="_blank" class="btn-google-sheet">
+                            <i class="fab fa-google"></i> Open Google Sheet
+                        </a>
+                        <span class="admin-badge"><i class="fas fa-shield-alt"></i> Secure</span>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="admin-tab active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h2 id="statRevenue">0 UGX</h2>
+                            <p>Total Revenue</p>
+                        </div>
+                        <div class="stat-card">
+                            <h2 id="statOrders">0</h2>
+                            <p>Completed Orders</p>
+                        </div>
+                        <div class="stat-card">
+                            <h2 id="statProducts">0</h2>
+                            <p>Products in Store</p>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Recent Customer Activity</h3>
+                        <div id="recentActivity"></div>
+                    </div>
+                </div>
+
+                <!-- Add Book Tab -->
+                <div id="add-book-tab" class="admin-tab">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Book</h3>
+                        <p style="margin-bottom: 1rem; color: #666; font-size: 0.85rem;">Fill in the book details. For images, upload to a free hosting service like ImgToLink+ and paste the direct link below.</p>
+                        <form id="addBookForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Book Title *</label>
+                                    <input type="text" id="bookTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject *</label>
+                                    <input type="text" id="bookSubject" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Class Level *</label>
+                                    <input type="text" id="bookClass" placeholder="e.g., P1, S1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Education Level *</label>
+                                    <select id="bookLevel" required>
+                                        <option value="primary">Primary (P1-P7)</option>
+                                        <option value="secondary">Secondary (S1-S3)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Price (UGX) *</label>
+                                    <input type="number" id="bookPrice" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Author Name *</label>
+                                    <input type="text" id="bookAuthor" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="bookDescription" rows="3" placeholder="Book description..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Book Cover Image URL (from ImgToLink+, Imgur, etc.)</label>
+                                <input type="url" id="bookImageUrl" placeholder="https://user10939.na.imgto.link/public/20260512/p4-science.avif">
+                                <div class="image-preview" id="imageUrlPreview" style="display: none; margin-top: 0.5rem;">
+                                    <img id="previewUrlImg" src="" style="max-width: 100px; border-radius: 0.5rem;">
+                                </div>
+                                <small style="color: #666; font-size: 0.7rem;">Upload your image to ImgToLink+, then paste the direct link here.</small>
+                            </div>
+                            <button type="submit" class="btn-gold"><i class="fas fa-save"></i> Add Book to Store</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Settings Tab (Change Password) -->
+                <div id="settings-tab" class="admin-tab">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-key"></i> Change Admin Password</h3>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                                <small style="color: #666; font-size: 0.7rem;">Minimum 6 characters</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn-gold"><i class="fas fa-save"></i> Update Password</button>
+                        </form>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3><i class="fas fa-info-circle"></i> Session Info</h3>
+                        <p style="font-size: 0.85rem;">You are logged in as Administrator. The session expires when you close the browser.</p>
+                        <button onclick="logout()" class="btn-secondary" style="margin-top: 1rem; background: var(--danger); color: white; width: auto; padding: 0.6rem 1.2rem;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manage Books Tab -->
+                <div id="manage-books-tab" class="admin-tab">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-book"></i> All Products in Inventory</h3>
+                        <div id="productsList" class="products-list"></div>
+                    </div>
+                </div>
+
+                <!-- Transactions Tab -->
+                <div id="transactions-tab" class="admin-tab">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-chart-line"></i> Financial Summary</h3>
+                        <div class="stats-grid mini">
+                            <div class="stat-card">
+                                <h2 id="financeTotal">0 UGX</h2>
+                                <p>Total Collected</p>
+                            </div>
+                            <div class="stat-card">
+                                <h2 id="financeCount">0</h2>
+                                <p>Successful Payments</p>
+                            </div>
+                        </div>
+                        <h3>Transaction History</h3>
+                        <div id="transactionsList" class="transactions-list"></div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders-tab" class="admin-tab">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-truck"></i> Customer Orders with Contact Options</h3>
+                        <div id="customerOrdersList" class="orders-list"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ==================== SECURITY CONFIGURATION ====================
+        // Default password (will be stored in localStorage after first change)
+        const DEFAULT_PASSWORD = 'goldvine123';
+        let STORED_PASSWORD = localStorage.getItem('admin_password') || DEFAULT_PASSWORD;
+        
+        // API URL for Google Sheets
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxPTAcwpLTXka_cFnQ7Mni2tBAsm6XQEzi48uZDHJlemr_iMyH2FZLljBN9dtuGhLMj/exec';
+        
+        let books = [];
+        let transactions = [];
+
+        // ==================== AUTHENTICATION ====================
+        function verifyPassword() {
+            const enteredPassword = document.getElementById('adminPasswordInput').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (enteredPassword === STORED_PASSWORD) {
+                sessionStorage.setItem('admin_authenticated', 'true');
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                initDashboard();
+            } else {
+                errorDiv.style.display = 'block';
+                document.getElementById('adminPasswordInput').value = '';
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        function checkExistingSession() {
+            const isAuthenticated = sessionStorage.getItem('admin_authenticated');
+            if (isAuthenticated === 'true') {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                initDashboard();
+            }
+        }
+        
+        function logout() {
+            sessionStorage.removeItem('admin_authenticated');
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('adminPasswordInput').value = '';
+        }
+        
+        // FIXED: Back to Home function - properly clears session and redirects
+        function backToHome() {
+            if (confirm('Are you sure you want to leave the admin panel? You will need to login again to return.')) {
+                sessionStorage.removeItem('admin_authenticated');
+                window.location.href = 'index.html';
+            }
+            return false;
+        }
+        
+        // Change password handler
+        document.getElementById('changePasswordForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            if (current !== STORED_PASSWORD) {
+                showToast('Current password is incorrect', 'error');
+                return;
+            }
+            if (newPass !== confirm) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            if (newPass.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            STORED_PASSWORD = newPass;
+            localStorage.setItem('admin_password', newPass);
+            showToast('Password changed successfully!', 'success');
+            document.getElementById('changePasswordForm').reset();
+        });
+        
+        // ==================== IMAGE URL PREVIEW ====================
+        document.getElementById('bookImageUrl')?.addEventListener('input', function() {
+            const url = this.value;
+            const previewDiv = document.getElementById('imageUrlPreview');
+            const previewImg = document.getElementById('previewUrlImg');
+            if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                previewImg.src = url;
+                previewDiv.style.display = 'block';
+            } else {
+                previewDiv.style.display = 'none';
+            }
+        });
+        
+        // ==================== API FUNCTIONS ====================
+        async function fetchBooks() {
+            try {
+                const response = await fetch(`${API_URL}?action=getBooks`);
+                const result = await response.json();
+                if (result.success && result.data) {
+                    books = result.data;
+                    renderProductsList();
+                    updateStats();
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        }
+        
+        async function fetchTransactions() {
+            try {
+                const response = await fetch(`${API_URL}?action=getTransactions`);
+                const result = await response.json();
+                if (result.success && result.data) {
+                    transactions = result.data;
+                    renderTransactionsList();
+                    renderCustomerOrders();
+                    updateStats();
+                }
+            } catch (error) {
+                console.error('Transaction error:', error);
+            }
+        }
+        
+        async function addBookToAPI(bookData) {
+            try {
+                const response = await fetch(`${API_URL}?action=addBook`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookData)
+                });
+                return await response.json();
+            } catch (error) {
+                return { success: false };
+            }
+        }
+        
+        async function deleteBookFromAPI(bookId) {
+            try {
+                const response = await fetch(`${API_URL}?action=deleteBook&id=${bookId}`, { method: 'DELETE' });
+                return await response.json();
+            } catch (error) {
+                return { success: false };
+            }
+        }
+        
+        // ==================== UI RENDERING ====================
+        function renderProductsList() {
+            const container = document.getElementById('productsList');
+            if (!container) return;
+            if (!books || books.length === 0) {
+                container.innerHTML = '<div class="empty-state">No products found. Add your first book!</div>';
+                return;
+            }
+            container.innerHTML = books.map(book => `
+                <div class="product-item">
+                    <div class="product-info">
+                        ${book.imageUrl ? `<img src="${book.imageUrl}" class="product-thumb" onerror="this.src=''">` : '<div class="product-thumb" style="background: linear-gradient(135deg, var(--gold-light) 0%, #ffe6b3 100%); display: flex; align-items: center; justify-content: center;"><i class="fas fa-book" style="color: var(--gold);"></i></div>'}
+                        <div>
+                            <strong>${escapeHtml(book.title)}</strong><br>
+                            <small>${book.class || 'N/A'} | ${book.subject || 'N/A'} | ${(book.price || 0).toLocaleString()} UGX</small>
+                        </div>
+                    </div>
+                    <div><i class="fas fa-trash delete-btn" onclick="deleteBookItem(${book.id})"></i></div>
+                </div>
+            `).join('');
+        }
+        
+        function renderTransactionsList() {
+            const container = document.getElementById('transactionsList');
+            if (!container) return;
+            if (!transactions || transactions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No transactions yet.</div>';
+                return;
+            }
+            container.innerHTML = transactions.map(t => `<div style="background:#f9f9f9;padding:0.8rem;margin-bottom:0.6rem;border-radius:0.75rem;border-left:3px solid var(--gold);"><strong>${escapeHtml(t.customerName)}</strong><br><small>${t.date || ''}</small><br>Amount: ${(t.amount || 0).toLocaleString()} UGX</div>`).join('');
+        }
+        
+        function renderCustomerOrders() {
+            const container = document.getElementById('customerOrdersList');
+            if (!container) return;
+            if (!transactions || transactions.length === 0) {
+                container.innerHTML = '<div class="empty-state">No customer orders yet.</div>';
+                return;
+            }
+            container.innerHTML = transactions.map(order => `
+                <div style="background:#f9f9f9;padding:0.8rem;margin-bottom:0.6rem;border-radius:0.75rem;border-left:3px solid var(--gold);">
+                    <div><strong>${escapeHtml(order.customerName)}</strong><br><small>${order.date || ''}</small><br>Total: ${(order.amount || 0).toLocaleString()} UGX</div>
+                    <div class="contact-buttons"><a href="https://wa.me/256700660194?text=Order%20${order.reference || ''}" target="_blank" style="background:#25D366;color:white;padding:0.25rem 0.75rem;border-radius:50px;text-decoration:none;font-size:0.7rem;"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="tel:+256700660194" style="background:var(--charcoal);color:white;padding:0.25rem 0.75rem;border-radius:50px;text-decoration:none;font-size:0.7rem;"><i class="fas fa-phone"></i> Call</a></div>
+                </div>
+            `).join('');
+        }
+        
+        function updateStats() {
+            const totalRevenue = transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+            document.getElementById('statRevenue') && (document.getElementById('statRevenue').innerText = totalRevenue.toLocaleString() + ' UGX');
+            document.getElementById('statOrders') && (document.getElementById('statOrders').innerText = transactions.length);
+            document.getElementById('statProducts') && (document.getElementById('statProducts').innerText = books.length);
+            document.getElementById('financeTotal') && (document.getElementById('financeTotal').innerText = totalRevenue.toLocaleString() + ' UGX');
+            document.getElementById('financeCount') && (document.getElementById('financeCount').innerText = transactions.length);
+            
+            const recent = document.getElementById('recentActivity');
+            if (recent) {
+                if (transactions.length === 0) recent.innerHTML = '<div class="empty-state">No recent activity.</div>';
+                else recent.innerHTML = transactions.slice(0,5).map(t => `<div style="padding:0.6rem;border-bottom:1px solid #eee;font-size:0.8rem;">${escapeHtml(t.customerName)} - ${(t.amount||0).toLocaleString()} UGX<br><small>${t.date||''}</small></div>`).join('');
+            }
+        }
+        
+        window.deleteBookItem = async function(bookId) {
+            if (confirm('Remove this book permanently?')) {
+                const result = await deleteBookFromAPI(bookId);
+                if (result.success) { showToast('Book deleted', 'success'); await fetchBooks(); }
+                else showToast('Delete failed', 'error');
+            }
+        };
+        
+        document.getElementById('addBookForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const bookData = {
+                title: document.getElementById('bookTitle').value,
+                subject: document.getElementById('bookSubject').value,
+                class: document.getElementById('bookClass').value,
+                level: document.getElementById('bookLevel').value,
+                price: parseInt(document.getElementById('bookPrice').value),
+                author: document.getElementById('bookAuthor').value,
+                description: document.getElementById('bookDescription').value || 'Premium educational material',
+                imageUrl: document.getElementById('bookImageUrl').value || ''
+            };
+            const result = await addBookToAPI(bookData);
+            if (result.success) { showToast('Book added!', 'success'); this.reset(); document.getElementById('imageUrlPreview').style.display = 'none'; await fetchBooks(); }
+            else showToast('Failed to add book', 'error');
+        });
+        
+        // Tab switching
+        document.querySelectorAll('.admin-menu li').forEach(item => {
+            item.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                document.querySelectorAll('.admin-menu li').forEach(li => li.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                if (tabId === 'manage-books') renderProductsList();
+                if (tabId === 'transactions') renderTransactionsList();
+                if (tabId === 'orders') renderCustomerOrders();
+                if (tabId === 'dashboard') updateStats();
+            });
+        });
+        
+        function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+        function showToast(msg, type) { const toast = document.createElement('div'); toast.className = `toast ${type}`; toast.innerHTML = msg; document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000); }
+        
+        async function initDashboard() {
+            await fetchBooks();
+            await fetchTransactions();
+        }
+        
+        checkExistingSession();
+    </script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>About Us | GoldVine Publishers - Uganda's Premier Educational Publisher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-dark: #DAA520;
+            --gold-light: #FFF8E7;
+            --charcoal: #0f0f1a;
+            --charcoal-light: #1a1a2e;
+            --success: #00b894;
+            --danger: #d63031;
+            --text-dark: #2d3436;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 45px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Modern Navigation */
+        .main-nav {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            padding: 0.75rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(255,215,0,0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+        }
+
+        .btn-gold-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 15, 26, 0.92) 0%, rgba(26, 26, 46, 0.92) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format') center/cover;
+            background-attachment: fixed;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(255,215,0,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Mission Vision Section */
+        .mission-vision {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .mv-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-light);
+        }
+
+        .mv-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .mv-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        /* About Story Section */
+        .story-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--charcoal-light) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            position: relative;
+        }
+
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .story-image {
+            background: rgba(255,255,255,0.05);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .story-image i {
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Core Values Section */
+        .values-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        /* Leadership Team */
+        .team-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            color: var(--white);
+            position: relative;
+        }
+
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format') center/cover;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .team-card i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .team-card h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--charcoal-light) 0%, var(--charcoal) 100%);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--white);
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--charcoal);
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.875rem;
+        }
+
+        .admin-link-bottom {
+            text-align: right;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .admin-link-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255,215,0,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .story-grid, .mv-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .container { padding: 0 1rem; }
+            .story-grid { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="images/logo.png.jpg" alt="GoldVine Logo" onerror="this.src='https://placehold.co/200x60?text=GOLDVINE'">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="dashboard.html">Resources</a></li>
+                <li><a href="support.html">Find Help</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">About <span class="gold-text">GoldVine Publishers</span></h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Empowering Uganda's future through quality educational materials since 2010</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <div class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide high-quality, accessible, and innovative educational materials that empower Ugandan students and educators to achieve excellence in the classroom and beyond.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be Uganda's most trusted educational publisher, shaping the future of learning through curriculum-aligned, engaging, and affordable books for every learner.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>Our <span class="gold-text">Story</span></h2>
+                    <p>GoldVine Publishers Uganda was founded in 2023with a simple but powerful mission: to transform education in Uganda by providing high-quality, locally-relevant learning materials. What started as a small publishing house in Kampala has grown into one of the country's most respected educational publishers.</p>
+                    <p>Over the past years, we've worked closely with Ugandan educators, curriculum specialists, and illustrators to develop books that truly resonate with local students. Our materials are carefully aligned with the National Curriculum and the new Competence Based Curriculum (CBC), ensuring that every child receives the best possible foundation for their academic journey.</p>
+                    <p>Today, GoldVine books are used in thousands of classrooms across Uganda, from the bustling streets of Kampala to the rural schools of Gulu, Jinja, Mbarara, and Mbale. We remain committed to our founding vision: making quality education accessible to every Ugandan child.</p>
+                </div>
+                <div class="story-image">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3 style="margin-top: 1rem;"> For more years of Excellence</h3>
+                    <p>We areTrusted by educators nationwide</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="values-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <h2>Our Core <span class="gold-text">Values</span></h2>
+                <div class="underline" style="width: 80px; height: 4px; background: var(--gold); margin: 1rem auto 0; border-radius: 2px;"></div>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-star"></i>
+                    <h4>Quality First</h4>
+                    <p>We never compromise on the quality of our content, ensuring every book meets the highest educational standards.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>Affordability</h4>
+                    <p>Quality education should be accessible to all. We price our books to be affordable for every Ugandan family.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Innovation</h4>
+                    <p>We continuously update our materials to reflect the latest teaching methods and curriculum changes.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Community Focus</h4>
+                    <p>We work hand-in-hand with Ugandan educators, parents, and students to create truly relevant content.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-globe-africa"></i>
+                    <h4>Local Relevance</h4>
+                    <p>Our books feature Ugandan examples, contexts, and perspectives that resonate with local learners.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Sustainability</h4>
+                    <p>We use eco-friendly printing practices and support literacy programs across Uganda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leadership Team -->
+    <div class="team-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <h2>Meet Our <span class="gold-text">Leadership</span></h2>
+                <p style="opacity: 0.8;">The dedicated team behind GoldVine's success</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Mr. John Mukasa</h4>
+                    <p>Founder & Managing Director</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">20+ years in educational publishing</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h4>Dr. Sarah Namuli</h4>
+                    <p>Head of Curriculum Development</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Former Senior Education Specialist</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-paintbrush"></i>
+                    <h4>Mr. James Okello</h4>
+                    <p>Creative Director</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Award-winning illustrator</p>
+                </div>
+                <div class="team-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Ms. Grace Aciro</h4>
+                    <p>Operations Manager</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Distribution & logistics expert</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section with Dynamic Book Count -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><h2 id="bookCount">50+</h2><p>Book Titles</p></div>
+                <div class="stat-item"><h2>P1 - S3</h2><p>Full Curriculum Coverage</p></div>
+                <div class="stat-item"><h2>100%</h2><p>CBC Compliant</p></div>
+                <div class="stat-item"><h2>Cooperation</h2><p>Serious and cooperative Workers</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Learning?</h2>
+            <p style="margin-bottom: 1.5rem;">Join thousands of Ugandan educators and students using GoldVine books</p>
+            <a href="dashboard.html" class="btn-gold-outline" style="border-color: var(--charcoal); color: var(--charcoal); background: transparent;">Browse Our Books <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: var(--gold);">GoldVine Publishers</h3>
+                    <p>Developing future leaders through quality educational materials since 2010.</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-map-marker-alt"></i> P.O. Box 178356, Kampala, Uganda</p>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> pvtgoldvine@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +256 700 660 194</p>
+                    <p><i class="fas fa-phone-alt"></i> +256 414 123 456</p>
+                    <p><a href="https://wa.me/256700660194" style="color: #25D366; text-decoration: none;"><i class="fab fa-whatsapp"></i> WhatsApp: 0700 660 194</a></p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="dashboard.html" style="color: var(--white); text-decoration: none;">Bookstore</a></p>
+                    <p><a href="about.html" style="color: var(--white); text-decoration: none;">About Us</a></p>
+                    <p><a href="support.html" style="color: var(--white); text-decoration: none;">Customer Support</a></p>
+                   
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GoldVine Publishers Uganda. All Rights Reserved.</p>
+            </div>
+                    </div>
+    </footer>
+
+    <script>
+        // Google Sheets API Configuration
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxPTAcwpLTXka_cFnQ7Mni2tBAsm6XQEzi48uZDHJlemr_iMyH2FZLljBN9dtuGhLMj/exec';
+        
+        // Fetch books count from Google Sheets
+        async function fetchBookCount() {
+            const bookCountSpan = document.getElementById('bookCount');
+            
+            try {
+                const response = await fetch(`${API_URL}?action=getBooks`);
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    const books = result.data.filter(book => book.title && book.title.trim() !== '');
+                    if (bookCountSpan) {
+                        bookCountSpan.innerText = books.length + '+';
+                    }
+                } else {
+                    throw new Error('Failed to load books');
+                }
+            } catch (error) {
+                console.error('API Error:', error);
+                // Fallback to default count
+                if (bookCountSpan) {
+                    bookCountSpan.innerText = '50+';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchBookCount();
+        });
+    </script>
+</body>
+</html>

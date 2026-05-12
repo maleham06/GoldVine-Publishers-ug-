@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GoldVine Bookstore | Educational Books Uganda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #FFD700; --gold-dark: #DAA520; --gold-light: #FFF8E7;
+            --charcoal: #0f0f1a; --charcoal-light: #1a1a2e;
+            --success: #00b894; --danger: #d63031;
+            --text-dark: #2d3436; --text-light: #6c757d;
+            --bg-light: #f8f9fa; --white: #ffffff;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 45px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        .main-nav { background: rgba(15,15,26,0.95); backdrop-filter: blur(12px); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,215,0,0.2); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo img { height: 50px; object-fit: contain; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gold); transition: var(--transition); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--charcoal); padding: 0.75rem 1.8rem; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition); box-shadow: 0 2px 10px rgba(255,215,0,0.3); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,215,0,0.4); }
+        .btn-gold-outline { border: 2px solid var(--gold); color: var(--gold); padding: 0.7rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: var(--transition); background: transparent; }
+        .btn-gold-outline:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-2px); }
+        .dash-wrapper { display: flex; min-height: calc(100vh - 70px); }
+        .sidebar { width: 280px; background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-light) 100%); color: var(--white); padding: 2rem; position: sticky; top: 70px; height: calc(100vh - 70px); overflow-y: auto; }
+        .sidebar-header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { padding: 0.875rem 1rem; margin-bottom: 0.5rem; border-radius: 0.75rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-menu li:hover { background: var(--gold); color: var(--charcoal); }
+        .main-content { flex: 1; padding: 2rem; background: var(--bg-light); }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gold); }
+        .search-box { display: flex; align-items: center; background: var(--white); border-radius: 50px; padding: 0.25rem 1rem; box-shadow: var(--shadow-sm); }
+        .search-box i { color: var(--text-light); }
+        .search-input { border: none; padding: 0.75rem 1rem; width: 280px; font-size: 0.875rem; background: transparent; }
+        .search-input:focus { outline: none; }
+        .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; margin-top: 1.5rem; }
+        .book-card { background: var(--white); border-radius: 1.2rem; overflow: hidden; transition: var(--transition); cursor: pointer; border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--shadow-sm); }
+        .book-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .book-thumb { height: 220px; overflow: hidden; position: relative; background: linear-gradient(135deg, var(--gold-light) 0%, #ffe6b3 100%); }
+        .book-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .book-card:hover .book-thumb img { transform: scale(1.05); }
+        .book-badge { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7); color: white; padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 600; backdrop-filter: blur(4px); }
+        .book-card h4 { padding: 1rem 1rem 0.25rem; font-size: 1rem; font-weight: 700; }
+        .price { padding: 0 1rem; color: var(--gold-dark); font-weight: 800; font-size: 1.2rem; }
+        .btn-cart-sm { background: var(--gold); border: none; padding: 0.6rem 1rem; margin: 0.8rem 1rem 1rem; border-radius: 50px; font-weight: 600; cursor: pointer; width: calc(100% - 2rem); transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-cart-sm:hover { background: var(--gold-dark); transform: scale(1.02); }
+        /* Book Details Side Panel */
+        .book-detail-panel { position: fixed; right: -450px; top: 70px; width: 420px; height: calc(100vh - 70px); background: var(--white); box-shadow: var(--shadow-lg); transition: 0.4s; z-index: 1500; padding: 1.5rem; overflow-y: auto; border-left: 3px solid var(--gold); }
+        .book-detail-panel.open { right: 0; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        .panel-header h3 { color: var(--gold-dark); }
+        .panel-header i { cursor: pointer; font-size: 1.3rem; }
+        .panel-image { text-align: center; margin-bottom: 1.5rem; }
+        .panel-image img { max-width: 180px; border-radius: 1rem; box-shadow: var(--shadow-md); }
+        .panel-info p { margin-bottom: 0.75rem; line-height: 1.6; }
+        .panel-price { font-size: 1.5rem; color: var(--gold); font-weight: bold; margin: 1rem 0; }
+        .quantity-selector { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
+        .quantity-selector button { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--gold); font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+        .quantity-selector span { font-size: 1.3rem; font-weight: bold; min-width: 50px; text-align: center; }
+        .panel-buttons { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+        .panel-buttons button { padding: 0.8rem; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-add-cart { background: var(--gold); color: var(--charcoal); }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-email { background: #EA4335; color: white; }
+        .btn-call { background: var(--charcoal); color: white; }
+        /* Cart Panel */
+        .cart-panel { position: fixed; right: -450px; top: 0; width: 420px; height: 100vh; background: var(--white); box-shadow: var(--shadow-lg); transition: 0.4s; z-index: 2000; padding: 1.5rem; display: flex; flex-direction: column; }
+        .cart-panel.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #eee; }
+        .cart-items { flex: 1; overflow-y: auto; margin: 1rem 0; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+        .cart-item-info { flex: 1; }
+        .cart-item-controls { display: flex; align-items: center; gap: 0.5rem; }
+        .cart-item-controls button { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--gold); cursor: pointer; font-weight: bold; }
+        .cart-footer { padding-top: 1rem; border-top: 1px solid #eee; }
+        .cart-total { font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; }
+        /* Checkout Modal */
+        .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; justify-content: center; align-items: center; }
+        .checkout-content { background: var(--white); width: 95%; max-width: 600px; border-radius: 1.5rem; padding: 1.5rem; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+        .checkout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); }
+        .order-items-list { background: var(--gold-light); padding: 1rem; border-radius: 1rem; margin-bottom: 1.5rem; max-height: 200px; overflow-y: auto; }
+        .order-item-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px dashed #ccc; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 0.75rem; font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .checkout-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+        .checkout-buttons button { flex: 1; padding: 0.9rem; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-whatsapp-checkout { background: #25D366; color: white; }
+        .btn-email-checkout { background: #EA4335; color: white; }
+        .btn-call-checkout { background: var(--charcoal); color: white; }
+        .toast { position: fixed; bottom: 2rem; right: 2rem; padding: 1rem 1.5rem; border-radius: 50px; color: white; z-index: 5000; animation: slideIn 0.3s ease; }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .loading { text-align: center; padding: 3rem; }
+        .loading-spinner { width: 50px; height: 50px; border: 4px solid #f3f3f3; border-top: 4px solid var(--gold); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        /* Partners Section */
+        .partners-section, .reseller-section { margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: 1.5rem; box-shadow: var(--shadow-sm); }
+        .section-title { text-align: center; margin-bottom: 1.5rem; }
+        .section-title h3 { color: var(--charcoal); font-size: 1.5rem; }
+        .section-title .gold-text { color: var(--gold); }
+        .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; align-items: center; text-align: center; }
+        .partner-item { padding: 1rem; transition: var(--transition); background: var(--bg-light); border-radius: 1rem; }
+        .partner-item i { font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .partner-item p { font-weight: 600; color: var(--text-dark); font-size: 0.9rem; }
+        footer { background: var(--charcoal); color: var(--white); padding: 3rem 0 1rem; margin-top: 3rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .social-links { display: flex; gap: 1rem; margin-top: 0.5rem; }
+        .social-links a { color: var(--gold); font-size: 1.2rem; }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .admin-link-bottom { text-align: right; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .admin-link-bottom a { color: var(--gold); text-decoration: none; font-size: 0.8rem; background: rgba(255,215,0,0.15); padding: 0.5rem 1rem; border-radius: 50px; display: inline-flex; align-items: center; gap: 0.5rem; }
+        @media (max-width: 768px) {
+            .dash-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; top: 0; padding: 1rem; }
+            .main-content { padding: 1rem; }
+            .books-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+            .book-thumb { height: 160px; }
+            .book-detail-panel { width: 100%; right: -100%; top: 60px; height: calc(100vh - 60px); }
+            .cart-panel { width: 100%; right: -100%; }
+            .checkout-content { width: 95%; padding: 1rem; }
+            .checkout-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav"><div class="container nav-container"><div class="logo"><img src="images/logo.png.jpg" alt="GoldVine Logo" onerror="this.src='https://placehold.co/200x60?text=GOLDVINE'"></div><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="dashboard.html" class="active">Resources</a></li><li><a href="support.html">Find Help</a></li></ul></div></nav>
+
+    <div class="dash-wrapper">
+        <aside class="sidebar"><div class="sidebar-header"><h3 style="color: var(--gold);">📚 GoldVine</h3><p>Browse & Order Books</p></div>
+            <ul class="sidebar-menu"><li onclick="filterBooks('all')" class="active"><i class="fas fa-list"></i> All Books</li><li onclick="filterBooks('primary')"><i class="fas fa-child"></i> Primary (P1-P7)</li><li onclick="filterBooks('secondary')"><i class="fas fa-university"></i> Secondary (S1-S3)</li><li onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Cart (<span id="cartBadge">0</span>)</li></ul>
+        </aside>
+        <main class="main-content">
+            <div class="dashboard-header"><h2>📖 Our Book Collection</h2><div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" class="search-input" placeholder="Search by title, subject or class..."></div></div>
+            <div id="primary-section"><h3>📖 Primary School Books (P1 - P7)</h3><div id="primary-grid" class="books-grid"></div></div>
+            <div id="secondary-section" style="margin-top: 2rem;"><h3>📘 Secondary School Books (S1 - S3) - CBC Curriculum</h3><div id="secondary-grid" class="books-grid"></div></div>
+            
+         
+            <div class="partners-section"><div class="section-title"><h3>Our <span class="gold-text">Trusted Partners</span></h3></div><div class="partners-grid"><div class="partner-item"><i class="fas fa-school"></i><p>Ministry of Education and Sports</p></div>
+            <div class="partner-item"><i class="fas fa-book"></i><p>Uganda Book Publishers Association</p></div><div class="partner-item"><i class="fas fa-globe-africa"></i><p>National Curriculum Development Centre</p></div></div></div>
+        </main>
+    </div>
+
+    <!-- Book Detail Side Panel -->
+    <div id="bookDetailPanel" class="book-detail-panel"><div class="panel-header"><h3 id="panelTitle">Book Details</h3><i class="fas fa-times" onclick="closeBookPanel()"></i></div><div id="panelImage" class="panel-image"><i class="fas fa-book" style="font-size: 4rem; color: var(--gold);"></i></div><div class="panel-info"><p><strong>Author:</strong> <span id="panelAuthor">-</span></p><p><strong>Class:</strong> <span id="panelClass">-</span></p><p><strong>Subject:</strong> <span id="panelSubject">-</span></p><p><strong>Description:</strong> <span id="panelDescription">-</span></p><div class="panel-price" id="panelPrice">-</div><div class="quantity-selector"><button onclick="decrementPanelQty()">-</button><span id="panelQty">1</span><button onclick="incrementPanelQty()">+</button></div></div><div class="panel-buttons"><button class="btn-add-cart" onclick="addToCartFromPanel()"><i class="fas fa-cart-plus"></i> Add to Cart</button><button class="btn-whatsapp" onclick="buyNowWhatsApp()"><i class="fab fa-whatsapp"></i> Buy Now (WhatsApp)</button><button class="btn-email" onclick="buyNowEmail()"><i class="fas fa-envelope"></i> Buy Now (Email)</button><button class="btn-call" onclick="callSupport()"><i class="fas fa-phone"></i> Call to Order</button></div></div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel" class="cart-panel"><div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> Your Cart</h3><i class="fas fa-times" onclick="toggleCart()"></i></div><div id="cartItemsList" class="cart-items"></div><div class="cart-footer"><div class="cart-total">Total: <span id="cartTotal">0</span> UGX</div><button class="btn-gold" onclick="openCheckoutModal()"><i class="fas fa-credit-card"></i> Proceed to Checkout</button></div></div>
+
+    <!-- Checkout Modal with Full Form -->
+    <div id="checkoutModal" class="checkout-modal"><div class="checkout-content"><div class="checkout-header"><h3><i class="fas fa-clipboard-list"></i> Complete Your Order</h3><i class="fas fa-times" onclick="closeCheckoutModal()" style="cursor: pointer; font-size: 1.3rem;"></i></div><div id="checkoutOrderItems" class="order-items-list"></div><form id="checkoutForm"><div class="form-group"><label><i class="fas fa-user"></i> Full Name *</label><input type="text" id="checkoutName" required placeholder="e.g., John Mukasa"></div><div class="form-group"><label><i class="fas fa-phone"></i> Phone Number *</label><input type="tel" id="checkoutPhone" required placeholder="e.g., 07XX XXX XXX"></div><div class="form-group"><label><i class="fas fa-envelope"></i> Email Address</label><input type="email" id="checkoutEmail" placeholder="your@email.com (optional)"></div><div class="form-group"><label><i class="fas fa-location-dot"></i> Delivery Location *</label><input type="text" id="checkoutLocation" required placeholder="e.g., Kampala, Ntinda"></div><div class="form-group"><label><i class="fas fa-comment"></i> Additional Notes</label><textarea id="checkoutNotes" rows="2" placeholder="Special instructions or questions..."></textarea></div></form><div class="checkout-buttons"><button class="btn-whatsapp-checkout" onclick="sendOrderViaWhatsApp()"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button><button class="btn-email-checkout" onclick="sendOrderViaEmail()"><i class="fas fa-envelope"></i> Send via Email</button><button class="btn-call-checkout" onclick="callSupportDirect()"><i class="fas fa-phone"></i> Call Support</button></div></div></div>
+
+    <footer><div class="container"><div class="footer-grid"><div><h3 style="color: var(--gold);">GoldVine Publishers</h3><p>Developing future leaders through quality educational materials.</p></div><div><h4>Contact Us</h4><p><i class="fas fa-envelope"></i> pvtgoldvine@gmail.com</p><p><i class="fas fa-phone"></i> +256 700 660 194</p></div><div><h4>Follow Us</h4><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div></div><div class="footer-bottom"><p>&copy; 2026 GoldVine Publishers Uganda. All Rights Reserved.</p></div></div></footer>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxPTAcwpLTXka_cFnQ7Mni2tBAsm6XQEzi48uZDHJlemr_iMyH2FZLljBN9dtuGhLMj/exec';
+        let books = [], cart = []; let currentFilter = 'all', currentSearch = '', currentSelectedBook = null, panelQuantity = 1;
+
+        function showToast(msg, type) { const t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-triangle'}"></i> ${msg}`; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+        function escapeHtml(t) { if(!t) return ''; const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+        async function fetchBooks() {
+            const pg=document.getElementById('primary-grid'), sg=document.getElementById('secondary-grid');
+            try {
+                pg.innerHTML='<div class="loading"><div class="loading-spinner"></div><p>Loading books...</p></div>';
+                const res=await fetch(`${API_URL}?action=getBooks`), result=await res.json();
+                if(result.success && result.data){ books=result.data.filter(b=>b.title); renderBooks(); }
+                else throw new Error();
+            } catch(e){ const cached=localStorage.getItem('goldvine_books_cache'); if(cached){ books=JSON.parse(cached); renderBooks(); showToast('Using cached data','error'); } else pg.innerHTML='<div class="loading"><p>Failed to load books. Refresh.</p></div>'; }
+        }
+
+        function renderBooks(){
+            const pg=document.getElementById('primary-grid'), sg=document.getElementById('secondary-grid');
+            if(!pg)return; pg.innerHTML=''; sg.innerHTML='';
+            let filtered=books.filter(b=>{ const mF=currentFilter==='all'||b.level===currentFilter, mS=currentSearch===''||b.title?.toLowerCase().includes(currentSearch)||b.subject?.toLowerCase().includes(currentSearch)||b.class?.toLowerCase().includes(currentSearch); return mF&&mS; });
+            if(filtered.length===0){ pg.innerHTML='<div class="loading">No books found.</div>'; return; }
+            filtered.forEach(b=>{
+                const hasImg=b.imageUrl&&b.imageUrl.startsWith('http'), imgHtml=hasImg?`<img src="${b.imageUrl}" alt="${escapeHtml(b.title)}" onerror="this.parentElement.innerHTML='<i style=\\'font-size:3rem;color:var(--gold);\\' class=\\'fas fa-book\\'></i>'">`:'<i style="font-size:3rem;color:var(--gold);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);" class="fas fa-book"></i>';
+                const card=`<div class="book-card" onclick="openBookPanel(${b.id})"><div class="book-thumb">${imgHtml}<div class="book-badge">${escapeHtml(b.class||'N/A')}</div></div><h4>${escapeHtml(b.title)}</h4><p style="font-size:0.8rem;color:var(--text-light);">by ${escapeHtml(b.author||'GoldVine')}</p><div class="price">${(b.price||0).toLocaleString()} UGX</div><button class="btn-cart-sm" onclick="event.stopPropagation(); openBookPanel(${b.id})"><i class="fas fa-info-circle"></i> View Details</button></div>`;
+                b.level==='primary'?pg.innerHTML+=card:sg.innerHTML+=card;
+            });
+        }
+
+        function filterBooks(f){ currentFilter=f; renderBooks(); }
+        function setupSearch(){ document.getElementById('searchInput').addEventListener('input',e=>{ currentSearch=e.target.value.toLowerCase(); renderBooks(); }); }
+
+        function openBookPanel(bookId){
+            const book=books.find(b=>b.id==bookId); if(!book)return;
+            currentSelectedBook=book; panelQuantity=1;
+            document.getElementById('panelTitle').innerText=book.title;
+            document.getElementById('panelAuthor').innerHTML=`<strong>${escapeHtml(book.author||'GoldVine Team')}</strong>`;
+            document.getElementById('panelClass').innerHTML=`<strong>${book.class||'N/A'}</strong>`;
+            document.getElementById('panelSubject').innerHTML=`<strong>${book.subject||'General'}</strong>`;
+            document.getElementById('panelDescription').innerHTML=book.description||'Premium educational material aligned with the Ugandan curriculum.';
+            document.getElementById('panelPrice').innerHTML=`${(book.price||0).toLocaleString()} UGX`;
+            document.getElementById('panelQty').innerText='1';
+            const hasImg=book.imageUrl&&book.imageUrl.startsWith('http');
+            document.getElementById('panelImage').innerHTML=hasImg?`<img src="${book.imageUrl}" alt="${escapeHtml(book.title)}" style="max-width:180px;border-radius:1rem;">`:'<i class="fas fa-book" style="font-size:4rem;color:var(--gold);"></i>';
+            document.getElementById('bookDetailPanel').classList.add('open');
+        }
+        function closeBookPanel(){ document.getElementById('bookDetailPanel').classList.remove('open'); currentSelectedBook=null; }
+        function incrementPanelQty(){ panelQuantity++; document.getElementById('panelQty').innerText=panelQuantity; }
+        function decrementPanelQty(){ if(panelQuantity>1){ panelQuantity--; document.getElementById('panelQty').innerText=panelQuantity; } }
+        function addToCartFromPanel(){ if(!currentSelectedBook)return; const existing=cart.find(item=>item.id===currentSelectedBook.id); if(existing){ existing.quantity+=panelQuantity; } else{ cart.push({ id:currentSelectedBook.id, title:currentSelectedBook.title, price:currentSelectedBook.price, author:currentSelectedBook.author, class:currentSelectedBook.class, quantity:panelQuantity, imageUrl:currentSelectedBook.imageUrl }); } updateCartUI(); showToast(`${panelQuantity} x ${currentSelectedBook.title} added to cart`,'success'); closeBookPanel(); }
+        function buyNowWhatsApp(){ if(!currentSelectedBook)return; const totalPrice=currentSelectedBook.price*panelQuantity; const message=`*NEW BOOK ORDER - GoldVine Publishers*%0A%0A*Book Details:*%0ABook: ${currentSelectedBook.title}%0AAuthor: ${currentSelectedBook.author||'GoldVine Team'}%0AClass: ${currentSelectedBook.class||'N/A'}%0ASubject: ${currentSelectedBook.subject||'General'}%0AQuantity: ${panelQuantity}%0APrice per copy: ${currentSelectedBook.price.toLocaleString()} UGX%0A*Total Amount: ${totalPrice.toLocaleString()} UGX*%0A%0A*Please provide your details:*%0AName: %0APhone: %0ALocation: %0A%0AThank you!`; window.open(`https://wa.me/256700660194?text=${message}`,'_blank'); showToast('Opening WhatsApp...','success'); closeBookPanel(); }
+        function buyNowEmail(){ if(!currentSelectedBook)return; const totalPrice=currentSelectedBook.price*panelQuantity; const subject=`Order: ${currentSelectedBook.title}`; const body=`I would like to order:%0A%0ABook: ${currentSelectedBook.title}%0AAuthor: ${currentSelectedBook.author||'GoldVine Team'}%0AClass: ${currentSelectedBook.class||'N/A'}%0AQuantity: ${panelQuantity}%0ATotal: ${totalPrice.toLocaleString()} UGX%0A%0AMy Name: %0AMy Phone: %0AMy Location: %0A%0AThank you.`; window.location.href=`mailto:pvtgoldvine@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; showToast('Opening email...','success'); closeBookPanel(); }
+        function callSupport(){ window.location.href='tel:+256700660194'; }
+
+        function updateCartUI(){
+            const badge=document.getElementById('cartBadge'), itemsDiv=document.getElementById('cartItemsList'), totalSpan=document.getElementById('cartTotal');
+            const totalItems=cart.reduce((sum,item)=>sum+item.quantity,0);
+            if(badge)badge.innerText=totalItems;
+            if(itemsDiv){ if(cart.length===0) itemsDiv.innerHTML='<p style="text-align:center;color:#888;padding:2rem;">Cart is empty</p>'; else{ let total=0; itemsDiv.innerHTML=cart.map((item,idx)=>{ const itemTotal=item.price*item.quantity; total+=itemTotal; return `<div class="cart-item"><div class="cart-item-info"><strong>${escapeHtml(item.title)}</strong><br><small>${item.price.toLocaleString()} UGX x ${item.quantity} = ${itemTotal.toLocaleString()} UGX</small></div><div class="cart-item-controls"><button onclick="changeQuantity(${idx}, -1)">-</button><span>${item.quantity}</span><button onclick="changeQuantity(${idx}, 1)">+</button><i class="fas fa-trash" style="color:var(--danger);cursor:pointer;margin-left:0.5rem;" onclick="removeCartItem(${idx})"></i></div></div>`; }).join(''); if(totalSpan)totalSpan.innerText=total.toLocaleString(); } }
+            localStorage.setItem('goldvine_cart',JSON.stringify(cart));
+        }
+        function changeQuantity(index, delta){ const newQty=cart[index].quantity+delta; if(newQty<=0){ cart.splice(index,1); } else{ cart[index].quantity=newQty; } updateCartUI(); }
+        function removeCartItem(index){ cart.splice(index,1); updateCartUI(); showToast('Item removed','info'); }
+        function toggleCart(){ document.getElementById('cartPanel').classList.toggle('open'); }
+        function openCheckoutModal(){ if(cart.length===0){ showToast('Cart is empty','error'); return; } let total=0, html='<div style="font-weight:bold; margin-bottom:0.5rem;">📚 Your Order Items:</div>'; cart.forEach(i=>{ const itemTotal=i.price*i.quantity; total+=itemTotal; html+=`<div class="order-item-row"><span>${escapeHtml(i.title)} x ${i.quantity}</span><span>${itemTotal.toLocaleString()} UGX</span></div>`; }); html+=`<div class="order-item-row" style="font-weight:bold; border-top:2px solid var(--gold); margin-top:0.5rem; padding-top:0.5rem;"><span>Total Amount:</span><span>${total.toLocaleString()} UGX</span></div>`; document.getElementById('checkoutOrderItems').innerHTML=html; document.getElementById('checkoutName').value=''; document.getElementById('checkoutPhone').value=''; document.getElementById('checkoutEmail').value=''; document.getElementById('checkoutLocation').value=''; document.getElementById('checkoutNotes').value=''; document.getElementById('checkoutModal').style.display='flex'; }
+        function closeCheckoutModal(){ document.getElementById('checkoutModal').style.display='none'; }
+        function sendOrderViaWhatsApp(){ const name=document.getElementById('checkoutName').value.trim(), phone=document.getElementById('checkoutPhone').value.trim(), email=document.getElementById('checkoutEmail').value.trim(), location=document.getElementById('checkoutLocation').value.trim(), notes=document.getElementById('checkoutNotes').value.trim(); if(!name||!phone||!location){ showToast('Please fill Name, Phone and Location','error'); return; } let total=0, message=`*NEW BOOK ORDER - GoldVine Publishers*%0A%0A*Customer Details:*%0AName: ${name}%0APhone: ${phone}%0AEmail: ${email||'Not provided'}%0ALocation: ${location}%0A%0A*Order Items:*%0A`; cart.forEach(i=>{ const itemTotal=i.price*i.quantity; total+=itemTotal; message+=`📚 ${i.title} x ${i.quantity} = ${itemTotal.toLocaleString()} UGX%0A`; }); message+=`%0A*Total Amount: ${total.toLocaleString()} UGX*%0A%0A*Notes:* ${notes||'None'}%0A%0AThank you for choosing GoldVine Publishers!`; window.open(`https://wa.me/256700660194?text=${message}`,'_blank'); showToast('Opening WhatsApp...','success'); cart=[]; updateCartUI(); closeCheckoutModal(); toggleCart(); }
+        function sendOrderViaEmail(){ const name=document.getElementById('checkoutName').value.trim(), phone=document.getElementById('checkoutPhone').value.trim(), email=document.getElementById('checkoutEmail').value.trim(), location=document.getElementById('checkoutLocation').value.trim(), notes=document.getElementById('checkoutNotes').value.trim(); if(!name||!phone||!location){ showToast('Please fill Name, Phone and Location','error'); return; } let total=0, body=`Customer Name: ${name}%0APhone: ${phone}%0AEmail: ${email||'Not provided'}%0ADelivery Location: ${location}%0A%0AOrder Items:%0A`; cart.forEach(i=>{ const itemTotal=i.price*i.quantity; total+=itemTotal; body+=`- ${i.title} x ${i.quantity}: ${itemTotal.toLocaleString()} UGX%0A`; }); body+=`%0ATotal Amount: ${total.toLocaleString()} UGX%0A%0ANotes: ${notes||'None'}%0A%0A---%0ASent from GoldVine Publishers Website`; window.location.href=`mailto:pvtgoldvine@gmail.com?subject=Order from ${name}&body=${body}`; showToast('Opening email...','success'); cart=[]; updateCartUI(); closeCheckoutModal(); toggleCart(); }
+        function callSupportDirect(){ window.location.href='tel:+256700660194'; }
+
+        document.addEventListener('DOMContentLoaded',()=>{ fetchBooks(); setupSearch(); const savedCart=localStorage.getItem('goldvine_cart'); if(savedCart){ try{ cart=JSON.parse(savedCart); updateCartUI(); }catch(e){} } });
+        window.filterBooks=filterBooks; window.toggleCart=toggleCart; window.openBookPanel=openBookPanel; window.closeBookPanel=closeBookPanel; window.incrementPanelQty=incrementPanelQty; window.decrementPanelQty=decrementPanelQty; window.addToCartFromPanel=addToCartFromPanel; window.buyNowWhatsApp=buyNowWhatsApp; window.buyNowEmail=buyNowEmail; window.callSupport=callSupport; window.changeQuantity=changeQuantity; window.removeCartItem=removeCartItem; window.openCheckoutModal=openCheckoutModal; window.closeCheckoutModal=closeCheckoutModal; window.sendOrderViaWhatsApp=sendOrderViaWhatsApp; window.sendOrderViaEmail=sendOrderViaEmail; window.callSupportDirect=callSupportDirect;
+    </script>
+</body>
+</html>
